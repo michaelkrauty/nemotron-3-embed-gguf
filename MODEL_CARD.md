@@ -64,7 +64,7 @@ Prefix queries with `query: ` and indexed documents with `passage: `. Mean pooli
 Requires a stock `llama.cpp` build with Nemotron-3-Embed (`mistral3` noncausal) support (merged in [llama.cpp #30877](https://github.com/ggml-org/llama.cpp/pull/30877), verified on `e0f142d5d`, 0.8.0-dev build 12005).
 
 ```sh
-llama-server -m Nemotron-3-Embed-1B-Q8_0.gguf --embedding \
+llama-server -hf michaelkrauty/Nemotron-3-Embed-1B-GGUF:Q8_0 --embedding \
   -np 1 -c 4096 -b 4096 -ub 4096 -ngl 99 -t 4 -fa on -nkvo \
   --host 127.0.0.1 --port 8080
 
@@ -72,6 +72,8 @@ curl -sS http://127.0.0.1:8080/v1/embeddings \
   -H 'Content-Type: application/json' \
   -d '{"input":"query: How do bees communicate?"}'
 ```
+
+Or replace `-hf michaelkrauty/Nemotron-3-Embed-1B-GGUF:Q8_0` with `-m Nemotron-3-Embed-1B-Q8_0.gguf` for a pre-downloaded local file.
 
 Because attention is bidirectional (noncausal), the entire prefixed input must fit inside one physical microbatch (`-ub`). Set `-c`, `-b`, and `-ub` to at least your maximum prefixed token count and start with `-np 1`.
 
