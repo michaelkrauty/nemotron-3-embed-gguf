@@ -1,0 +1,7 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": ["vendor/llama.cpp", "vendor/llama.cpp/gguf-py"],
+  "include": ["*.py"],
+  "typeCheckingMode": "basic"
+}

@@ -1,0 +1,28 @@
+{
+  "retrieval": [
+    {"id": "en-rain", "language": "en", "query": "Why did the rain barrel overflow even though its tap was open?", "passage": "A leaf blocked the barrel's outlet. During the storm, incoming roof water exceeded the restricted drainage rate and spilled over the rim."},
+    {"id": "en-archive", "language": "en", "query": "How can I recover yesterday's draft after overwriting the file?", "passage": "Open the document's version history, select the snapshot from yesterday, and restore it or save a separate copy before making further changes."},
+    {"id": "de-train", "language": "de", "query": "Warum hält der Zug heute nicht am kleinen Bahnhof?", "passage": "Wegen Bauarbeiten ist der Bahnsteig gesperrt. Ein Ersatzbus verbindet den kleinen Bahnhof mit der nächsten Station, an der die Züge weiterhin halten."},
+    {"id": "de-bread", "language": "de", "query": "Wie bleibt selbst gebackenes Brot länger knusprig?", "passage": "Lassen Sie das Brot vollständig auf einem Gitter abkühlen. Eine Papiertüte bewahrt die Kruste besser als ein luftdichter Plastikbeutel, in dem sich Feuchtigkeit sammelt."},
+    {"id": "fr-bike", "language": "fr", "query": "Mon vélo freine mal après une sortie boueuse, que vérifier ?", "passage": "Nettoyez les jantes et les patins, puis vérifiez leur usure et leur alignement. La boue déposée sur les surfaces de freinage peut réduire fortement l'adhérence."},
+    {"id": "zh-plants", "language": "zh", "query": "阳台上的薄荷叶子变黄了，土壤一直很湿，怎么办？", "passage": "长期积水会使薄荷根部缺氧。先停止浇水，检查花盆底部的排水孔，必要时换成疏松土壤，等表层土干燥后再浇水。"},
+    {"id": "ja-library", "language": "ja", "query": "借りた本の返却期限を延ばすにはどうすればいいですか？", "passage": "図書館の利用者ページから貸出一覧を開き、延長ボタンを選びます。他の利用者が予約している本は延長できない場合があります。"},
+    {"id": "ar-phone", "language": "ar", "query": "لماذا تنفد بطارية الهاتف بسرعة عندما تكون الشبكة ضعيفة؟", "passage": "عند ضعف الإشارة يحاول الهاتف البحث عن الشبكة ويرفع قدرة الإرسال، مما يزيد استهلاك الطاقة. يمكن تقليل ذلك بتفعيل وضع الطيران في المناطق التي لا توجد فيها تغطية."},
+    {"id": "es-coffee", "language": "es", "query": "¿Por qué mi café sale demasiado amargo aunque uso el mismo grano?", "passage": "Una molienda demasiado fina o un tiempo de extracción excesivo pueden producir amargor. Prueba una molienda más gruesa y reduce el tiempo de contacto con el agua."},
+    {"id": "code-order", "language": "programming", "query": "How do I remove duplicate strings in Python while preserving their first occurrence?", "passage": "Use list(dict.fromkeys(items)). Dictionary insertion order preserves the first occurrence of each string while repeated keys are discarded."},
+    {"id": "code-transaction", "language": "programming", "query": "Two workers decrement the same inventory row and lose an update. How should the SQL change?", "passage": "Use an atomic UPDATE inventory SET stock = stock - 1 WHERE id = ? AND stock > 0, and check the affected row count. Avoid reading stock and later writing an independently calculated value."},
+    {"id": "cross-language", "language": "en-es", "query": "Where should a visitor go to retrieve a bag left on the city bus?", "passage": "Los objetos encontrados en los autobuses se entregan en la oficina municipal de objetos perdidos. Indique la línea, la hora del viaje y una descripción de la mochila."}
+  ],
+  "edges": [
+    {"id": "unicode", "text": "Café café — Straße 👩🏽‍💻 中文 العربية 日本語\u00a0fin"},
+    {"id": "leading-space", "text": "   \t\nquery: leading whitespace stays intact."},
+    {"id": "punctuation", "text": "...!? ;:—–()[]{} <tag a=\"b\"> /\\ # + =\nNext line."},
+    {"id": "empty", "text": ""},
+    {"id": "special-literal", "text": "A literal <s> and </s> inside prose, followed by [INST] text [/INST]."}
+  ],
+  "long": [
+    {"id": "long-4096", "target_tokens": 4096},
+    {"id": "long-17000", "target_tokens": 17000}
+  ],
+  "long_seed": "The archive clerk recorded a blue parcel on shelf seven. At noon, a bicycle courier collected the sealed envelope. 雨后的花园很安静。 Der Schlüssel liegt neben dem Fenster. Le carnet contient trois dessins.\n"
+}

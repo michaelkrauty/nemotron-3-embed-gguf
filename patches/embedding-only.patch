@@ -1,0 +1,26 @@
+diff --git a/src/models/mistral3.cpp b/src/models/mistral3.cpp
+--- a/src/models/mistral3.cpp
++++ b/src/models/mistral3.cpp
+@@ -1,4 +1,7 @@
+ #include "models.h"
+ 
++#include <cstdlib>
++#include <string>
++
+ void llama_model_mistral3::load_arch_hparams(llama_model_loader & ml) {
+     ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS, hparams.f_norm_rms_eps);
+@@ -225,6 +228,14 @@ llama_model_mistral3::graph::graph(const llama_model & model, const llm_graph_params
+     cb(cur, "result_norm", -1);
+     res->t_embd = cur;
+ 
++    // Opt-in inference path: pooled noncausal embeddings do not consume vocabulary logits.
++    const char * embed_only = std::getenv("LLAMA_MISTRAL3_EMBED_ONLY");
++    if (embed_only && std::string(embed_only) == "1" && cparams.embeddings &&
++            !hparams.causal_attn && !cparams.causal_attn && pooling_type == LLAMA_POOLING_TYPE_MEAN) {
++        ggml_build_forward_expand(gf, cur);
++        return;
++    }
++
+     // lm_head
+     cur = build_lora_mm(model.output, cur, model.output_s);
+ 

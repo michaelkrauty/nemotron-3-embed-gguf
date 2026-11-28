@@ -1,0 +1,10 @@
+.venv/
+vendor/
+models/
+artifacts/
+__pycache__/
+*.pyc
+.ruff_cache/
+results/
+
+hf-release/

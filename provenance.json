@@ -1,0 +1,94 @@
+{
+  "created_date": "2026-09-30",
+  "verified_date": "2026-11-28",
+  "source": {
+    "repository": "nvidia/Nemotron-3-Embed-1B-BF16",
+    "revision": "c0c9fea93ea424587517f2c59e20db9f1d6bf615",
+    "remote_verified_date": "2026-11-28",
+    "model.safetensors.sha256": "f959c3b04e66b42de280bfb97c140cb7e0bfe25e3ecb0b4464c68a8436b2d04f",
+    "tokenizer.json.sha256": "797410dfb649a5b9ba92bc4fef7dbf4022d00e73de6867c4ac199a8846439421",
+    "model.safetensors.bytes": 2281852472,
+    "tokenizer.json.bytes": 17077678
+  },
+  "converter": {
+    "file": "convert.py",
+    "sha256": "514a8d1585170675ad890c16df5a6f4eedc2ae5a5b13cf9680aecc3099f19f6e",
+    "reproducibility": "Verified byte-for-byte SHA-256 reproduction of Nemotron-3-Embed-1B-BF16.gguf and Nemotron-3-Embed-1B-F32.gguf against both llama.cpp f7b384c and e0f142d5d; matches upstream convert_hf_to_gguf.py (e0f142d5d, PR #30877) across all 146 tensors and metadata keys except general.name."
+  },
+  "llama_cpp": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "conversion_checkout_revision": "f7b384c1e5c5b2c5b321a4a7cefea04b15b54cb7",
+    "tested_stock_revision": "e0f142d5ddc1461ce721644d92af33db23545105",
+    "tested_stock_scope": "Six formats verified on 28 short cases; BF16 and Q8_0 also verified at 4,096 and 32,768 tokens with Flash Attention on. See MODEL_CARD.md for full methodology, results, and limits."
+  },
+  "artifacts": [
+    {
+      "file": "artifacts/Nemotron-3-Embed-1B-F32.gguf",
+      "bytes": 4571542688,
+      "sha256": "05a83c20610511c0564d17f7f164030b8617c609096288dc1eee5feb83997757",
+      "tensor_count": 146,
+      "tensor_types": {
+        "F32": 146
+      },
+      "pretokenizer": "pixtral"
+    },
+    {
+      "file": "artifacts/Nemotron-3-Embed-1B-BF16.gguf",
+      "bytes": 2289841312,
+      "sha256": "f1a708974d187ddf8b32461c349a2a3145074c731fea701cb57ef4d1a8c67486",
+      "tensor_count": 146,
+      "tensor_types": {
+        "BF16": 113,
+        "F32": 33
+      },
+      "pretokenizer": "pixtral"
+    },
+    {
+      "file": "artifacts/Nemotron-3-Embed-1B-Q8_0.gguf",
+      "bytes": 1220293792,
+      "sha256": "14f782586b650e96048e449a51737f92f0ea2f2da7eccba7924264e13e90de12",
+      "tensor_count": 146,
+      "tensor_types": {
+        "F32": 33,
+        "Q8_0": 113
+      },
+      "pretokenizer": "pixtral"
+    },
+    {
+      "file": "artifacts/Nemotron-3-Embed-1B-Q6_K.gguf",
+      "bytes": 943994016,
+      "sha256": "ab60be4e1808feda18a9453f3206a05951f96714ffa2e0545c4ba727ddf84428",
+      "tensor_count": 146,
+      "tensor_types": {
+        "F32": 33,
+        "Q6_K": 113
+      },
+      "pretokenizer": "pixtral"
+    },
+    {
+      "file": "artifacts/Nemotron-3-Embed-1B-Q5_K_M.gguf",
+      "bytes": 843723936,
+      "sha256": "fe6be1d6ba384cb89ce533f590f8650219bc4e44263993eecf8b13fcc6bcece3",
+      "tensor_count": 146,
+      "tensor_types": {
+        "F32": 33,
+        "Q6_K": 17,
+        "Q5_K": 96
+      },
+      "pretokenizer": "pixtral"
+    },
+    {
+      "file": "artifacts/Nemotron-3-Embed-1B-Q4_K_M.gguf",
+      "bytes": 749352096,
+      "sha256": "f80e6d14af0de840ecf39fea8101c4d92839d5c7a95f6d37855111b9c1f24ff5",
+      "tensor_count": 146,
+      "tensor_types": {
+        "F32": 33,
+        "Q6_K": 17,
+        "Q4_K": 96
+      },
+      "pretokenizer": "pixtral"
+    }
+  ],
+  "verification": "Remote Hugging Face revision and LFS hashes verified directly. F32 and BF16 passed lossless tensor-by-tensor and metadata audits via audit_tensors.py and byte-for-byte conversion reproduction via convert.py. All six GGUFs verified by SHA-256 and stock llama.cpp e0f142d5d short-suite embedding parity."
+}

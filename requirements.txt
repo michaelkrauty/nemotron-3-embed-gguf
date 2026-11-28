@@ -1,0 +1,15 @@
+# Direct dependencies for conversion, tensor auditing, and reference validation.
+# For GPU reference inference in validate.py, install a CUDA-enabled PyTorch
+# wheel matching your environment before or alongside these packages.
+gguf>=0.17.0
+huggingface-hub>=0.25.0
+numpy>=2.0.0
+protobuf>=4.25.0
+pyyaml>=6.0
+requests>=2.31.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0
+tokenizers>=0.20.0
+torch>=2.5.0
+transformers>=4.50.0
+tqdm>=4.66.0

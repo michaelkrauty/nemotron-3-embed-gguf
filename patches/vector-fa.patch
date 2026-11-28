@@ -1,0 +1,27 @@
+diff --git a/ggml/src/ggml-cuda/fattn.cu b/ggml/src/ggml-cuda/fattn.cu
+--- a/ggml/src/ggml-cuda/fattn.cu
++++ b/ggml/src/ggml-cuda/fattn.cu
+@@ -634,6 +634,23 @@ static best_fattn_kernel ggml_cuda_get_best_fattn_kernel(const int device, const ggml
+     // 192 satisfies % 64 == 0 but has no vec instance (DKQ != DV); force it onto the MMA path.
+     const bool can_use_vector_kernel = Q->ne[0] <= 256 && Q->ne[0] % 64 == 0 && Q->ne[0] != 192 && K->ne[1] % FATTN_KQ_STRIDE == 0;
+ 
++    // Opt in to the existing FP32-accumulating vector path for Nemotron embeddings.
++    static const bool force_vec = [] {
++        const char * value = std::getenv("GGML_CUDA_FA_FORCE_VEC");
++        const bool enabled = value && value[0] == '1' && value[1] == '\0';
++        if (enabled) {
++            GGML_LOG_INFO("CUDA FA vector override enabled for eligible NVIDIA F16-KV, head-128, GQA-3 tensors\n");
++        }
++        return enabled;
++    }();
++    if (force_vec && GGML_CUDA_CC_IS_NVIDIA(cc) && cc >= GGML_CUDA_CC_ADA_LOVELACE &&
++            can_use_vector_kernel && Q->type == GGML_TYPE_F32 && Q->ne[0] == 128 &&
++            K->ne[0] == 128 && V->ne[0] == 128 && gqa_ratio == 3 &&
++            K->type == GGML_TYPE_F16 && V->type == GGML_TYPE_F16 &&
++            ggml_cuda_get_fattn_vec_case(128, K->type, V->type) != nullptr) {
++        return BEST_FATTN_KERNEL_VEC;
++    }
++
+     // If Turing tensor cores are available, use them:
+     if (turing_mma_available(cc) && Q->ne[0] != 40 && Q->ne[0] != 72) {
+         if (can_use_vector_kernel) {
